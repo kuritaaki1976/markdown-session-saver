@@ -1,0 +1,20 @@
+{
+  "name": "markdown-session-saver",
+  "version": "0.1.0",
+  "description": "Save daily work logs into YYYY-MM-DD.md without external dependencies.",
+  "type": "module",
+  "bin": {
+    "markdown-session-saver": "./bin/markdown-session-saver.mjs",
+    "mss": "./bin/markdown-session-saver.mjs"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "markdown",
+    "session",
+    "notes",
+    "cli"
+  ],
+  "license": "MIT"
+}
