@@ -1,67 +1,184 @@
 # Markdown Session Saver
 
-今日の作業ログを `YYYY-MM-DD.md` に追記する、小さな依存なしCLIです。
+A tiny zero-dependency CLI for saving daily work logs into `YYYY-MM-DD.md`.
 
-## できること
+It is built for developers, agents, researchers, and anyone who ends the day thinking:
 
-- 日付ごとのMarkdownファイルを自動作成します。
-- 要約、本文、決定事項、変更ファイル、次にやることを同じ形式で保存します。
-- 標準入力にも対応するため、長いログや別ツールの出力も流し込めます。
+> I did a lot today. I should not have to reconstruct it tomorrow.
 
-## 使い方
+## Why This Exists
 
-```bash
-node bin/markdown-session-saver.mjs save "今日の作業メモ"
-```
+Most work logs fail because they are too heavy.
 
-保存先を指定する場合:
+Markdown Session Saver keeps the ritual small:
 
-```bash
-node bin/markdown-session-saver.mjs save \
-  --dir ./sessions \
-  --date 2026-06-06 \
-  --title "終了記録" \
-  --summary "READMEとCLIを作成" \
-  --decision "依存なしで作る" \
-  --file "91_tools/markdown-session-saver/bin/markdown-session-saver.mjs" \
-  --next "GitHub公開用のリポジトリ名を決める" \
-  "markdown-session-saver の初版を作成した"
-```
+- one command
+- one daily Markdown file
+- one repeatable structure
+- no database
+- no account
+- no external dependency
 
-長文を標準入力から保存する場合:
+It works well with Obsidian, Git repositories, local knowledge bases, and AI coding sessions.
+
+## Install
+
+Clone the repository:
 
 ```bash
-pbpaste | node bin/markdown-session-saver.mjs save --stdin --title "チャット要約"
+git clone https://github.com/kuritaaki1976/markdown-session-saver.git
+cd markdown-session-saver
+npm test
 ```
 
-## 既定の保存先
+Run it directly:
 
-カレントディレクトリに `Codex/codex/40_operations/daily/` がある場合:
-
-```text
-Codex/codex/40_operations/daily/codex-sessions/YYYY-MM-DD.md
+```bash
+node bin/markdown-session-saver.mjs save "Shipped the first CLI version."
 ```
 
-ない場合:
+Or link it locally:
+
+```bash
+npm link
+mss save "Shipped the first CLI version."
+```
+
+## Quick Start
+
+```bash
+mss save \
+  --title "End of day" \
+  --summary "Created the first public version" \
+  --decision "Keep the tool dependency-free" \
+  --file "bin/markdown-session-saver.mjs" \
+  --next "Add release notes" \
+  "Markdown Session Saver now writes daily Markdown logs."
+```
+
+This appends an entry to:
 
 ```text
 sessions/YYYY-MM-DD.md
 ```
 
-## テスト
+If the current workspace contains this Codex daily-log directory:
+
+```text
+Codex/codex/40_operations/daily/
+```
+
+the default output becomes:
+
+```text
+Codex/codex/40_operations/daily/codex-sessions/YYYY-MM-DD.md
+```
+
+## Save Long Text
+
+Use `--stdin` when the log body is long:
+
+```bash
+pbpaste | mss save --stdin --title "Chat summary"
+```
+
+You can also pipe from another command:
+
+```bash
+git log --oneline -5 | mss save --stdin --title "Recent commits"
+```
+
+## Choose a Directory or Date
+
+```bash
+mss save \
+  --dir ./work-logs \
+  --date 2026-06-06 \
+  --title "Manual date entry" \
+  "Saved this entry to a custom folder."
+```
+
+## Output Format
+
+Each entry uses the same Markdown sections:
+
+```md
+## End of day
+
+- 記録時刻: 2026-06-06T12:00:00.000Z
+
+### 要約
+- Created the first public version
+
+### 本文
+Markdown Session Saver now writes daily Markdown logs.
+
+### 決定事項
+- Keep the tool dependency-free
+
+### 作成・変更したファイル
+- bin/markdown-session-saver.mjs
+
+### 次にやること
+- Add release notes
+```
+
+## Options
+
+```text
+--dir <path>       Output directory
+--date <date>     Date in YYYY-MM-DD format
+--title <text>    Entry heading
+--summary <text>  Short summary
+--decision <text> Decision item. Can be repeated
+--file <path>     Created or changed file. Can be repeated
+--next <text>     Next action. Can be repeated
+--stdin           Read body from standard input
+--dry-run         Print the entry without writing a file
+--help            Show help
+```
+
+## Good Use Cases
+
+- daily developer logs
+- AI coding session handoffs
+- Obsidian daily notes
+- lightweight project journals
+- research notes
+- local-first team rituals
+- "what did I do today?" recovery
+
+## Design Principles
+
+- **Small by default**: no server, no database, no setup wizard.
+- **Plain Markdown**: your notes stay readable forever.
+- **Append-only**: session logs are accumulated, not overwritten.
+- **Scriptable**: works with shell pipes and other local tools.
+- **Safe to fork**: the code is intentionally compact.
+
+## Test
 
 ```bash
 npm test
 ```
 
-## GitHub公開メモ
+## Roadmap
 
-このフォルダだけを切り出せば、単体の小さなCLIリポジトリとして公開できます。
+- `mss init` for creating a default config
+- configurable section labels
+- optional frontmatter
+- weekly rollups
+- GitHub Action example
+- Homebrew install recipe
 
-```bash
-cd 91_tools/markdown-session-saver
-npm test
-git init
-git add .
-git commit -m "feat: add markdown session saver"
-```
+## Star This Repo
+
+If this helps you keep work logs without turning note-taking into another project, please star the repository:
+
+[github.com/kuritaaki1976/markdown-session-saver](https://github.com/kuritaaki1976/markdown-session-saver)
+
+Stars help more people discover tiny local-first tools like this.
+
+## License
+
+MIT
